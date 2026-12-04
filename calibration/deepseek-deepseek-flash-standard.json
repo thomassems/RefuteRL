@@ -1,0 +1,216 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "profile": "standard",
+  "tools_enabled": true,
+  "created": "2026-11-28T03:24:09+00:00",
+  "thresholds": {
+    "easy": 0.8,
+    "medium": 0.2
+  },
+  "claims": {
+    "euler_prime_polynomial": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a10_c58_m640843099199_b9_d17_m537037605211": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a10_c88_m653647846211_b10_d9_m536920531297": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a12_c77_m927590872001_b2_d61_m491485768903": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a2_c63_m160833108467_b10_d34_m289634412343": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a3_c15_m653355788023_b9_d82_m521930895797": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a3_c55_m473472370733_b11_d99_m997620767203": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a4_c92_m896017885309_b6_d3_m989972597057": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a5_c34_m707027752973_b7_d82_m33719281819": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a8_c25_m563928015139_b6_d93_m763118508791": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow2_a9_c96_m182138279459_b7_d92_m506618605159": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "hard",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a10_c25_m336491": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a10_c56_m305351": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a11_c18_m2460036763": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "medium",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a11_c6_m2535109807": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "medium",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a12_c99_m633401": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a2_c17_m465701": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a2_c66_m336961": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a2_c74_m1951726349": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "medium",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a3_c89_m205019": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a7_c33_m324405457": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "medium",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a7_c42_m2489497729": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "medium",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a8_c17_m469253": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "easy",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a8_c19_m1762303511": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "medium",
+      "rate": 1.0,
+      "tier": "easy"
+    },
+    "modpow_a9_c3_m1698179851": {
+      "attempts": 5,
+      "solves": 5,
+      "errors": 0,
+      "intended_tier": "medium",
+      "rate": 1.0,
+      "tier": "easy"
+    }
+  },
+  "results_files": [
+    "20261128-030229-deepseek-deepseek-flash-standard.jsonl"
+  ]
+}

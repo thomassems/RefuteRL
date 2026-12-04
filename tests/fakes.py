@@ -26,12 +26,14 @@ def fake_sandbox_factory(box):
     return factory
 
 
-def turn(*calls, text=""):
+def turn(*calls, text="", stop_reason=None, thinking_chars=0):
     """Build a model turn. Each call is (name, input)."""
     return ModelTurn(
         text=text,
         tool_calls=[ToolCall(f"call{i}", name, inp) for i, (name, inp) in enumerate(calls)],
+        stop_reason=stop_reason,
         usage=Usage(10, 5),
+        thinking_chars=thinking_chars,
     )
 
 

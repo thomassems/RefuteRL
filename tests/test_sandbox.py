@@ -8,9 +8,13 @@ from refuterl.sandbox import DEFAULT_IMAGE, Sandbox, SandboxError
 
 
 def _image_available() -> bool:
+    # `docker image inspect` wrongly reports "No such image" while Docker Desktop's
+    # Resource Saver has the VM paused. `docker run` wakes it, so check that way.
     try:
         proc = subprocess.run(
-            ["docker", "image", "inspect", DEFAULT_IMAGE], capture_output=True, timeout=10
+            ["docker", "run", "--rm", "--network", "none", DEFAULT_IMAGE, "true"],
+            capture_output=True,
+            timeout=60,
         )
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return False

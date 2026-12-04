@@ -58,8 +58,11 @@ class AnthropicConversation:
 
         text_parts = []
         tool_calls = []
+        thinking_chars = 0
         for block in response.content:
-            if block.type == "text":
+            if block.type == "thinking":
+                thinking_chars += len(getattr(block, "thinking", "") or "")
+            elif block.type == "text":
                 text_parts.append(block.text)
             elif block.type == "tool_use":
                 tool_calls.append(ToolCall(id=block.id, name=block.name, input=block.input or {}))
@@ -69,6 +72,7 @@ class AnthropicConversation:
             text="\n".join(text_parts),
             tool_calls=tool_calls,
             stop_reason=response.stop_reason,
+            thinking_chars=thinking_chars,
             usage=Usage(
                 # Cached prompt tokens are reported separately; count them as input too.
                 input_tokens=sum(

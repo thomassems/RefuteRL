@@ -22,6 +22,9 @@ class ToolCall:
     id: str
     name: str
     input: dict[str, Any]
+    # Set when the model's tool call could not be parsed (e.g. arguments were not
+    # valid JSON). The eval sends this back to the model as an error instead of running it.
+    malformed: str | None = None
 
 
 @dataclass(frozen=True)
@@ -41,8 +44,9 @@ class Usage:
 class ModelTurn:
     text: str
     tool_calls: list[ToolCall] = field(default_factory=list)
-    stop_reason: str | None = None
+    stop_reason: str | None = None  # e.g. end_turn, tool_use, max_tokens
     usage: Usage = Usage()
+    thinking_chars: int = 0  # length of the model's visible reasoning, if any
 
 
 class Conversation(Protocol):

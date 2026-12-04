@@ -57,6 +57,7 @@ def test_tool_loop_sends_full_assistant_content_back():
         ("tu1", "run_python", {"code": "print(1)"})
     ]
     assert first.usage.input_tokens == 100
+    assert first.thinking_chars == len("try small n")
 
     conversation.add_tool_results([ToolResult("tu1", "1\n")])
     second = conversation.send()

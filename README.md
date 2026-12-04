@@ -31,7 +31,7 @@ uv run pytest
 uv run ruff check .
 ```
 
-The sandbox tests are skipped if Docker is not running or the image is not built.
+The sandbox tests are skipped if Docker is not running or the image is not built. Docker Desktop's Resource Saver pauses its VM when idle; `docker image inspect` can then wrongly say the image is missing, but `docker run` wakes it.
 
 ## Running an eval
 
@@ -48,8 +48,32 @@ Useful options:
 - `--no-tools` to test reasoning alone, without code
 - `--claim <id>` to run one claim
 - `--provider claude --model <name>` to run Claude instead (needs `ANTHROPIC_API_KEY`)
+- `--provider deepseek-openai` to use DeepSeek through its OpenAI-format endpoint (same key)
+- `--provider openrouter --model <name>` for small open models on OpenRouter (needs `OPENROUTER_API_KEY`)
 
-Each run writes one JSON line per claim to `results/` and prints a summary.
+- `--repeat 5` to run each claim several times
+
+Each run writes one JSON line per attempt to `results/`, including the full transcript (tool calls, outputs, why each turn stopped), and prints a summary.
+
+## Generating claims
+
+```bash
+uv run refuterl-generate --v1
+uv run refuterl-generate --family modpow2 --tier hard --count 3 --dry-run
+```
+
+The same seed always produces the same claims, and existing files are never overwritten.
+
+## Measuring difficulty
+
+How hard a claim is depends on the model and budget, so difficulty is measured, not assigned. Run each claim several times, then calibrate:
+
+```bash
+uv run refuterl-eval --repeat 5
+uv run refuterl-calibrate results/<that run>.jsonl
+```
+
+This writes `calibration/<provider>-<model>-<profile>.json` with each claim's solve rate. A claim solved 80% of the time or more counts as easy, 20 to 79% as medium, and under 20% as hard. The `DIFFICULTY` in each claim file is the tier the generator intended, and the calibration file shows what was measured.
 
 ## Layout
 
@@ -61,6 +85,11 @@ results/           eval outputs
 tests/
 ```
 
-## Provider
+## Providers
 
-v1 uses DeepSeek through its Anthropic-compatible API, so the Anthropic SDK works with a different base URL. The same code can run Claude.
+There are two adapters:
+
+- **Anthropic format** (`providers/anthropic.py`): DeepSeek's Anthropic-compatible API by default, and Claude.
+- **OpenAI format** (`providers/openai_compat.py`): any OpenAI-compatible endpoint. Presets for DeepSeek and OpenRouter; a vLLM server for small models works the same way with its own URL.
+
+Both send the model's reasoning back on every turn, which DeepSeek requires in thinking mode. Tool calls with invalid arguments are sent back to the model as errors and counted as `malformed_tool_calls`, so formatting mistakes are not confused with failing the math.
